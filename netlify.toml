@@ -1,3 +1,10 @@
 # Netlify settings for Yemi's web design portfolio (one plain HTML page).
 [build]
   publish = "."
+
+# Work Fluency Coach moved to its own site; keep the old address working.
+[[redirects]]
+  from = "/work-fluency/*"
+  to = "https://work-fluency.netlify.app/"
+  status = 301
+  force = true
