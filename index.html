@@ -184,7 +184,7 @@
     }
     .project:first-child { grid-column: span 7; }
     .project:nth-child(2) { grid-column: span 5; }
-    .project:nth-child(7) { grid-column: span 12; }
+    .project:last-child:nth-child(odd) { grid-column: span 12; }
     .project[hidden] { display: none; }
     @media (hover: hover) {
       .project:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
@@ -244,7 +244,18 @@
     .violet { background: #d9d1eb; }
     .violet .browser { transform: rotate(.5deg); }
     .violet .mini-site { background: #faf7ff; color: #4c3e66; }
-    .budget { background: #efbca9; min-height: 335px; }
+    .stillwaters { background: #cfe0ea; }
+    .stillwaters .browser { transform: rotate(.7deg); }
+    .stillwaters .mini-site { background: #1b2a4a; color: #f3f7f6; }
+    .stillwaters .mini-rule { background: #d4af37; opacity: 1; }
+    .accent { background: #ecdfb4; }
+    .accent .browser { transform: rotate(-.7deg); }
+    .accent .mini-site { background: #ffffff; color: #1b2a4a; }
+    .accent .mini-rule { background: #1f8a82; opacity: 1; }
+    .fluency { background: #ffd6e0; }
+    .fluency .browser { transform: rotate(.8deg); }
+    .fluency .mini-site { background: #007a4e; color: #ffffff; }
+    .budget { background: #efbca9; }
     .budget .browser { max-width: 740px; transform: rotate(-.5deg); }
     .budget .mini-site { background: #203743; color: #f5f3ea; display: grid; grid-template-columns: 1fr .8fr; gap: 20px; }
     .mini-panel {
@@ -295,7 +306,7 @@
     .project-link:hover span { transform: translate(3px, -3px); }
 
     .capabilities {
-      margin: 0 0 94px;
+      margin: 0 auto 94px;
       padding: 58px 0;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
@@ -349,7 +360,7 @@
       .hero-index { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
       .section-head { grid-template-columns: 1fr; align-items: start; }
       .filters { justify-content: flex-start; }
-      .project, .project:first-child, .project:nth-child(2), .project:nth-child(7) { grid-column: span 12; }
+      .project, .project:first-child, .project:nth-child(2), .project:last-child:nth-child(odd) { grid-column: span 12; }
       .capabilities, .closing { grid-template-columns: 1fr; }
       .closing-action { justify-self: start; }
     }
@@ -385,9 +396,9 @@
         <p class="hero-lede">I’m Yemi Odugbesan. I create clear, mobile-friendly websites and practical web apps that help small businesses show up professionally and serve people better.</p>
       </div>
       <aside class="hero-index" aria-label="Portfolio overview">
-        <div class="stat"><strong>7</strong><span>live projects in this portfolio</span></div>
+        <div class="stat"><strong>10</strong><span>live projects in this portfolio</span></div>
         <div class="stat"><strong>4</strong><span>business and service websites</span></div>
-        <div class="stat"><strong>3</strong><span>purpose-built web applications</span></div>
+        <div class="stat"><strong>6</strong><span>purpose-built web applications</span></div>
       </aside>
     </section>
 
@@ -464,7 +475,7 @@
             <h3>Complex care services, made easier to understand.</h3>
             <p>A person-centered site that presents case management, health resources, patient engagement and consulting with an approachable, credible structure.</p>
             <div class="chips"><span class="chip">Information design</span><span class="chip">Service pages</span><span class="chip">Accessibility-minded</span></div>
-            <a class="project-link" href="https://client-nsp1re.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Visit NSP1RE website">Visit the live site <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://nsp1re.com" target="_blank" rel="noopener noreferrer" aria-label="Visit NSP1RE website">Visit the live site <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -511,6 +522,27 @@
         </article>
 
         <article class="project" data-kind="app">
+          <div class="preview stillwaters" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="mini-site">
+                <span class="mini-kicker">Faith-centered check-in</span>
+                <div class="mini-title">A quiet place for anxious hearts.</div>
+                <div class="mini-rule"></div>
+                <div class="mini-dots"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>Still Waters</span><span>Web application</span></div>
+            <h3>A private daily check-in for anxious and weary days.</h3>
+            <p>A two-minute check-in leads to Scripture, a short prayer and one small step, with a journal, calming tools and crisis lines always one tap away. Entries stay on the device.</p>
+            <div class="chips"><span class="chip">Privacy-first design</span><span class="chip">Guided check-in</span><span class="chip">Installable web app</span></div>
+            <a class="project-link" href="https://daily-stillwaters.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Still Waters app">Open the live app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project" data-kind="app">
           <div class="preview violet" aria-hidden="true">
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i></div>
@@ -551,6 +583,48 @@
             <p>An editable, calculation-driven tracker that turns income and expense entries into an at-a-glance view of business performance.</p>
             <div class="chips"><span class="chip">Data entry</span><span class="chip">Automatic calculations</span><span class="chip">Installable web app</span></div>
             <a class="project-link" href="https://bizbudget-tracker.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Business Budget Tracker app">Open the live app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project" data-kind="app">
+          <div class="preview accent" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="mini-site">
+                <span class="mini-kicker">American accent practice</span>
+                <div class="mini-title">Hear it. Say it. Try again.</div>
+                <div class="mini-rule"></div>
+                <div class="mini-dots"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>Accent Coach</span><span>Web application</span></div>
+            <h3>Pronunciation practice that fits in a pocket.</h3>
+            <p>Learners hear a word or phrase, say it back, compare a recording with the model voice and see which words need more work. Scores stay on the phone.</p>
+            <div class="chips"><span class="chip">Speech recognition</span><span class="chip">Audio recording</span><span class="chip">Mobile-first UI</span></div>
+            <a class="project-link" href="https://accent-coach.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Accent Coach app">Open the live app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project" data-kind="app">
+          <div class="preview fluency" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="mini-site">
+                <span class="mini-kicker">Workplace speaking</span>
+                <div class="mini-title">Speak with less “um.”</div>
+                <div class="mini-rule"></div>
+                <div class="mini-dots"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>Work Fluency Coach</span><span>Web application</span></div>
+            <h3>Rehearse the meeting before you’re in it.</h3>
+            <p>Realistic meeting prompts, a timer and a filler-word counter help professionals practice out loud, swap hedging for confident phrasing and track progress over time.</p>
+            <div class="chips"><span class="chip">Scenario practice</span><span class="chip">Text analysis</span><span class="chip">Progress tracking</span></div>
+            <a class="project-link" href="/work-fluency/" target="_blank" rel="noopener noreferrer" aria-label="Open Work Fluency Coach app">Open the live app <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
