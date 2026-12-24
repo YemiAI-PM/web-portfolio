@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work Fluency Coach</title>
+<meta name="description" content="A free practice app for speaking confidently at work and cutting filler words. Pick a meeting scenario, answer out loud against a timer, count your fillers and swap hedging for stronger phrasing.">
+<meta name="theme-color" content="#00a86b">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#eef5f1);--mute:light-dark(#555,#9fb5aa);--em:light-dark(#00a86b,#22c58a);--emd:light-dark(#007a4e,#7be3b8);--pink:light-dark(#ffd6e0,#4a2531);--card:light-dark(#f4f6f5,#0c231a);--line:light-dark(#dde3e0,#1d3a2d);--hl:light-dark(#fff1a8,#5a4d00)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}h1{font-size:clamp(32px,7vw,48px)}h2{font-size:clamp(24px,4.5vw,32px)}h3{font-size:18px}
+button,select,textarea,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;padding:8px 16px;font-weight:600;cursor:pointer}
+button.pri{background:var(--em);border-color:var(--em);color:#fff}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}.mute{color:var(--mute)}.small{font-size:14px}
+header{background:var(--em);color:#fff;padding:28px 0 0}
+header p{max-width:60ch;margin:0 0 18px;opacity:.95}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:12px 12px 0 0}
+nav a[aria-current=true]{background:var(--bg);color:var(--ink)}
+section.view{display:none;padding:24px 0 48px}section.view.on{display:block}
+.scen{background:var(--pink);border-radius:20px;padding:22px}
+.scen .cat{font-weight:600;font-size:14px;color:var(--mute)}
+.scen q{display:block;font-size:clamp(20px,4vw,26px);font-weight:600;line-height:1.3;margin:6px 0 14px;quotes:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.box{background:var(--card);border-radius:20px;padding:20px}
+.timer{font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.timer.go{color:var(--em)}
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
+.tally button{display:flex;flex-direction:column;align-items:center;padding:10px 4px;min-height:64px;border-color:var(--line);background:var(--bg)}
+.tally b{font-size:24px;line-height:1}
+.total{font-size:40px;font-weight:800;color:var(--em);line-height:1}
+#live{min-height:80px;background:var(--bg);border-radius:12px;padding:12px;margin-top:10px;border:1px solid var(--line)}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}mark.h{background:var(--pink)}
+.tip{border-left:6px solid var(--em);padding:8px 14px;margin-top:18px}
+textarea{width:100%;min-height:160px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:12px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.stats div{background:var(--card);border-radius:14px;padding:12px}.stats b{display:block;font-size:28px;line-height:1.1}
+#out{background:var(--card);border-radius:14px;padding:16px;line-height:1.8}
+#sugg li{margin-bottom:8px}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pb .box h3{color:var(--emd)}.sw{padding:8px 0;border-top:1px solid var(--line)}.sw s{color:var(--mute)}.sw div{font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;margin:32px 0 16px;border-bottom:2px solid var(--line)}
+.bars div{flex:1;background:var(--em);border-radius:6px 6px 0 0;position:relative;min-height:2px}
+.bars span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:13px}
+.log{width:100%;border-collapse:collapse}.log td,.log th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Speak with less “um”</h1>
+<p>Practice answering like you would in a meeting, count your fillers, and swap hedging for confident phrasing.</p>
+<nav id="nav">
+<a href="#practice">Practice</a><a href="#check">Check my words</a><a href="#phrases">Phrase bank</a><a href="#progress">Progress</a>
+</nav></div></header>
+
+<section class="view" id="v-practice"><div class="wrap">
+<div class="scen">
+<div class="cat" id="scCat">Standup update</div>
+<q id="scQ">Give your 30-second update for this week.</q>
+<div class="row">
+<select id="scSel" aria-label="Scenario type"></select>
+<button id="scNew">New question</button>
+</div>
+</div>
+
+<div class="grid2">
+<div class="box">
+<h3>1. Answer out loud</h3>
+<p class="small mute">Aim for one clear point, one reason, one next step. When you feel an “um” coming, pause instead.</p>
+<div class="row"><div class="timer" id="tm">1:00</div>
+<select id="tmLen" aria-label="Timer length"><option value="30">30 sec</option><option value="60" selected>60 sec</option><option value="90">90 sec</option><option value="120">2 min</option></select></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="tmGo">Start</button><button id="tmReset">Reset</button><button id="micBtn" hidden>🎙 Live transcript</button></div>
+<div id="liveWrap" hidden><div id="live" class="small"></div><p class="small mute" id="liveNote">Live fillers spotted: <b id="liveN">0</b>. Speech engines often drop “um” and “uh”, so keep tapping those yourself.</p></div>
+<p class="small mute" id="recTip">Tip: record with your phone’s voice recorder while you answer, then play it back and tap each filler you hear.</p>
+</div>
+
+<div class="box">
+<h3>2. Tap each filler you hear</h3>
+<div class="total" id="tot">0</div><div class="small mute" id="rate">fillers</div>
+<div class="tally" id="tally"></div>
+<div class="row"><button id="undo">Undo</button><button id="clr">Clear</button></div>
+<h3 style="margin-top:18px">3. How confident did you sound?</h3>
+<div class="row" id="conf"></div>
+<div class="row" style="margin-top:14px"><button class="pri" id="save">Save session</button><span class="small mute" id="saved"></span></div>
+</div>
+</div>
+
+<div class="tip"><b>The pause swap.</b> A one-second silence sounds thoughtful; an “um” sounds unsure. Finish each sentence with a full stop in your voice, breathe, then start the next.</div>
+</div></section>
+
+<section class="view" id="v-check"><div class="wrap">
+<h2>Check what you said</h2>
+<p class="mute small">Type or paste your answer, or tap the microphone on your phone’s keyboard and dictate it. Fillers are marked yellow, hedging pink.</p>
+<textarea id="txt" aria-label="What you said" placeholder="So, um, basically I think we're kind of on track, I just wanted to say sorry the release is maybe slipping a little bit…"></textarea>
+<div class="row" style="margin-top:10px"><button class="pri" id="an">Check it</button><button id="txClr">Clear</button></div>
+<div id="res" hidden>
+<div class="stats"><div><b id="sW">0</b><span class="small mute">words</span></div><div><b id="sF">0</b><span class="small mute">fillers</span></div><div><b id="sH">0</b><span class="small mute">hedges</span></div><div><b id="sP">0%</b><span class="small mute">filler rate</span></div></div>
+<div id="out"></div>
+<h3 style="margin-top:18px">Stronger swaps</h3><ul id="sugg"></ul>
+</div>
+</div></section>
+
+<section class="view" id="v-phrases"><div class="wrap">
+<h2>Confident phrases for meetings</h2>
+<p class="mute small">Say the bold version out loud three times each. Repetition is what makes it come out under pressure.</p>
+<div class="pb" id="pb"></div>
+</div></section>
+
+<section class="view" id="v-progress"><div class="wrap">
+<h2 id="pgHead">Your progress</h2>
+<div class="stats"><div><b id="pS">0</b><span class="small mute">sessions</span></div><div><b id="pA">–</b><span class="small mute">avg fillers/min</span></div><div><b id="pB">–</b><span class="small mute">best fillers/min</span></div><div><b id="pC">–</b><span class="small mute">avg confidence</span></div></div>
+<h3>Fillers per minute, last 10 sessions</h3>
+<div class="bars" id="bars"></div>
+<table class="log"><thead><tr><th>Date</th><th>Scenario</th><th>Fillers</th><th>Per min</th><th>Confidence</th></tr></thead><tbody id="logB"></tbody></table>
+<p class="small mute">Saved in this browser only. Clearing your browser data erases it.</p>
+<button id="wipe">Delete all sessions</button>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+const SC={
+"Standup update":["Give your 30-second update for this week.","What's blocking you right now, and what do you need?","Summarize yesterday, today, and any risks."],
+"Status to leadership":["Leadership asks: are we on track for the release date?","Explain this epic's progress to a director who has two minutes.","What are the top three risks on your program, and what are you doing about them?"],
+"Delivering bad news":["The release is slipping two weeks. Tell the stakeholders.","A vendor missed their deadline. Explain the impact.","You found a defect late in testing. Brief the team."],
+"Pushing back":["A manager wants a new feature added mid-sprint. Respond.","Someone assigns your team work that belongs to another team. Respond.","You're asked to commit to a date you think is unrealistic. Respond."],
+"When you don't know":["An executive asks a metric you don't have on hand. Answer.","You're asked about a system you don't own. Answer.","Someone challenges your estimate in the meeting. Answer."],
+"Leading the meeting":["Open a sprint review meeting.","Bring a meeting that's running over back on track.","Close a meeting with clear owners and next steps."],
+"Interview style":["Tell me about a program you turned around.","How do you handle conflict between engineering and the business?","Tell me about yourself in 60 seconds."]};
+const FW=["um","uh","like","you know","so","basically","actually","I mean","kind of","right?"];
+const PB=[
+["Buying time without “um”",[["Um, so, uh…","That's a good question. Let me think for a second."],["I mean, like, it depends…","It depends on two things: scope and staffing."],["Hmm, I'm not sure, but…","Here's what I know, and here's what I'll confirm."]]],
+["Giving status",[["I think we're kind of on track.","We're on track for the 14th."],["We're just trying to finish testing.","Testing finishes Thursday."],["Hopefully it'll be done soon.","I'll have it done by Friday at noon."]]],
+["Bad news",[["Sorry, I just wanted to let you know it's maybe slipping…","The release is moving two weeks. Here's why and the new plan."],["It's not really my fault but…","The vendor dependency slipped. I've already lined up a fix."]]],
+["Pushing back",[["I'm not sure we can maybe do that?","We can do it if we move the reporting work to next sprint. Which matters more?"],["Sorry, is it okay if I disagree?","I see it differently. Here's my concern."],["I guess we could try.","Here's what's realistic: X by Friday, Y next sprint."]]],
+["Not knowing an answer",[["Um, I don't know, sorry.","I don't have that number with me. I'll send it by end of day."],["I'm not an expert, but…","From the program side, here's what I see."]]],
+["Ending strong",[["So yeah, that's kind of it, I guess.","That's the update. Any questions?"],["Does that make sense?","What questions do you have?"]]]];
+const HEDGE={"i think":"State it: “We are…”","i guess":"Drop it or say “I recommend…”","i feel like":"“My view is…”","just":"Cut “just” — it shrinks your point","maybe":"Give a clear yes, no, or condition","probably":"Give your best estimate with a date","sorry":"Use “thanks for your patience” instead of apologizing","i'm not sure":"“I'll confirm and follow up by…”","hopefully":"Commit: “I will…” or name the risk","try to":"“I will…”","a little bit":"Be specific about how much","kind of":"Cut it","sort of":"Cut it","does that make sense":"“What questions do you have?”","i was wondering":"Ask directly","if that's okay":"State the plan; invite objections","not an expert":"Speak from your role","i just wanted to":"Start with the point"};
+const FILL=["um+","uh+","er+","ah+","hmm+","like","you know","basically","actually","literally","i mean","so yeah","right\\?","okay so"];
+const hk=Object.keys(HEDGE).sort((a,b)=>b.length-a.length);
+const RX=new RegExp("\\b("+[...hk.map(k=>k.replace(/[?']/g,m=>m==="?"?"\\?":"['’]")),...FILL].join("|")+")(?=\\W|$)","gi");
+const OK_LIKE=/\b(would|i'd|we'd|you'd|they'd|looks?|sounds?|feels?|seems?|just|more|things?|something|anything)\s*$/i;
+
+function scan(t){const out=[];let m;RX.lastIndex=0;while((m=RX.exec(t))){const w=m[1].toLowerCase().replace(/’/g,"'");const kind=HEDGE[w]?"h":"f";if(w==="like"&&OK_LIKE.test(t.slice(0,m.index)))continue;out.push({i:m.index,len:m[1].length,w,kind})}return out}
+
+const views=["practice","check","phrases","progress"];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:"practice";views.forEach(x=>{$("v-"+x).classList.toggle("on",x===v)});document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+v));if(v==="progress")drawProg()}
+addEventListener("hashchange",route);
+
+$("scSel").innerHTML=Object.keys(SC).map(k=>`<option>${esc(k)}</option>`).join("");
+let cur={cat:"Standup update",q:SC["Standup update"][0]};
+function pick(){const c=$("scSel").value,l=SC[c];let q;do{q=l[Math.floor(Math.random()*l.length)]}while(l.length>1&&q===cur.q);cur={cat:c,q};$("scCat").textContent=c;$("scQ").textContent=q}
+$("scNew").onclick=pick;$("scSel").onchange=pick;
+
+let left=60,tid=null,started=0,elapsed=0;
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function tick(){left--;$("tm").textContent=fmt(Math.max(left,0));if(left<=0)stopT()}
+function stopT(){if(tid){clearInterval(tid);tid=null;elapsed+=Math.round((Date.now()-started)/1000)}$("tmGo").textContent="Start";$("tm").classList.remove("go");stopMic();rate()}
+$("tmGo").onclick=()=>{if(tid){stopT();return}if(left<=0)resetT();started=Date.now();tid=setInterval(tick,1000);$("tmGo").textContent="Stop";$("tm").classList.add("go")};
+function resetT(){if(tid){clearInterval(tid);tid=null}left=+$("tmLen").value;elapsed=0;$("tm").textContent=fmt(left);$("tmGo").textContent="Start";$("tm").classList.remove("go")}
+$("tmReset").onclick=resetT;$("tmLen").onchange=resetT;
+
+let counts=Object.fromEntries(FW.map(w=>[w,0])),hist=[],conf=0;
+function drawTally(){$("tally").innerHTML=FW.map(w=>`<button data-w="${esc(w)}"><b>${counts[w]}</b><span class="small">${esc(w)}</span></button>`).join("");rate()}
+function total(){return Object.values(counts).reduce((a,b)=>a+b,0)}
+function mins(){const s=elapsed+(tid?Math.round((Date.now()-started)/1000):0);return s>0?s/60:+$("tmLen").value/60}
+function rate(){const t=total();$("tot").textContent=t;$("rate").textContent=`fillers · ${(t/mins()).toFixed(1)} per minute`}
+$("tally").onclick=e=>{const b=e.target.closest("button");if(!b)return;counts[b.dataset.w]++;hist.push(b.dataset.w);drawTally()};
+$("undo").onclick=()=>{const w=hist.pop();if(w){counts[w]--;drawTally()}};
+$("clr").onclick=()=>{FW.forEach(w=>counts[w]=0);hist=[];drawTally()};
+$("conf").innerHTML=[1,2,3,4,5].map(n=>`<button data-c="${n}" aria-pressed="false">${n}</button>`).join("");
+function drawConf(){[...$("conf").children].forEach(x=>{const on=+x.dataset.c===conf;x.setAttribute("aria-pressed",on);x.className=on?"pri":""})}
+$("conf").onclick=e=>{const b=e.target.closest("button");if(!b)return;conf=+b.dataset.c;drawConf()};
+$("save").onclick=()=>{const log=store.get("fc-log",[]);const t=total(),m=mins();log.push({d:new Date().toLocaleDateString(),cat:cur.cat,f:t,pm:+(t/m).toFixed(1),c:conf||null});store.set("fc-log",log);$("saved").textContent="Saved ✓";setTimeout(()=>$("saved").textContent="",2500);FW.forEach(w=>counts[w]=0);hist=[];conf=0;drawConf();resetT();drawTally()};
+
+let mic=null,micOn=false,finalTxt="";
+function showLive(partial){const t=finalTxt+" "+(partial||"");const hits=scan(t).filter(h=>h.kind==="f");$("liveN").textContent=hits.length;$("live").innerHTML=mark(t)}
+function setupMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  const r=new SR();r.continuous=true;r.interimResults=true;r.lang="en-US";
+  r.onresult=e=>{let p="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalTxt+=" "+e.results[i][0].transcript;else p+=e.results[i][0].transcript}showLive(p)};
+  r.onend=()=>{micOn=false;$("micBtn").textContent="🎙 Live transcript"};
+  mic={start:()=>{r.start();micOn=true;$("micBtn").textContent="■ Stop transcript"},stop:()=>r.stop()};$("micBtn").hidden=false;
+}
+function stopMic(){if(mic&&micOn){try{mic.stop()}catch{}}}
+$("micBtn").onclick=()=>{if(!mic)return;if(micOn){stopMic();return}finalTxt="";$("liveWrap").hidden=false;showLive("");try{mic.start()}catch{$("micBtn").hidden=true}};
+setupMic();
+
+function mark(t){const hits=scan(t);let o="",p=0;hits.forEach(h=>{o+=esc(t.slice(p,h.i))+`<mark class="${h.kind}">${esc(t.slice(h.i,h.i+h.len))}</mark>`;p=h.i+h.len});return o+esc(t.slice(p))}
+$("an").onclick=()=>{const t=$("txt").value.trim();if(!t)return;const hits=scan(t),words=(t.match(/\b[\w'’]+\b/g)||[]).length,f=hits.filter(h=>h.kind==="f").length,h=hits.filter(x=>x.kind==="h");
+$("sW").textContent=words;$("sF").textContent=f;$("sH").textContent=h.length;$("sP").textContent=(words?Math.round(f/words*100):0)+"%";
+$("out").innerHTML=mark(t).replace(/\n/g,"<br>");
+const seen=[...new Set(h.map(x=>x.w))];const li=seen.map(w=>`<li><b>“${esc(w)}”</b> → ${esc(HEDGE[w])}</li>`);if(f)li.unshift(`<li><b>Fillers (${f})</b> → Replace each with a short pause. Silence reads as confidence.</li>`);
+$("sugg").innerHTML=li.join("")||"<li>Clean and direct. Nice work.</li>";$("res").hidden=false};
+$("txClr").onclick=()=>{$("txt").value="";$("res").hidden=true};
+
+$("pb").innerHTML=PB.map(([h,l])=>`<div class="box"><h3>${esc(h)}</h3>${l.map(([a,b])=>`<div class="sw"><s>${esc(a)}</s><div>${esc(b)}</div></div>`).join("")}</div>`).join("");
+
+function drawProg(){const log=store.get("fc-log",[]);$("pS").textContent=log.length;
+if(!log.length){$("pA").textContent=$("pB").textContent=$("pC").textContent="–";$("bars").innerHTML='<p class="small mute">Save a practice session to start your chart.</p>';$("logB").innerHTML="";return}
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;$("pA").textContent=avg(log.map(x=>x.pm)).toFixed(1);$("pB").textContent=Math.min(...log.map(x=>x.pm)).toFixed(1);const cs=log.filter(x=>x.c).map(x=>x.c);$("pC").textContent=cs.length?avg(cs).toFixed(1)+"/5":"–";
+const last=log.slice(-10),mx=Math.max(...last.map(x=>x.pm),1);$("bars").innerHTML=last.map(x=>`<div style="height:${Math.max(x.pm/mx*100,2)}%"><span>${x.pm}</span></div>`).join("");
+$("logB").innerHTML=log.slice().reverse().map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.cat)}</td><td>${x.f}</td><td>${x.pm}</td><td>${x.c?x.c+"/5":"–"}</td></tr>`).join("")}
+$("wipe").onclick=()=>{if($("wipe").dataset.sure){store.set("fc-log",[]);delete $("wipe").dataset.sure;$("wipe").textContent="Delete all sessions";drawProg()}else{$("wipe").dataset.sure=1;$("wipe").textContent="Tap again to delete everything"}};
+
+drawTally();route();
+}
+</script>
+</body>
+</html>
